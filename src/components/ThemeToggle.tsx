@@ -1,9 +1,12 @@
 "use client";
 import { useCallback, useState, useSyncExternalStore } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import { settings } from "@/lib/data";
 
 type Theme = "dark" | "light";
 const KEY = "fg:theme";
+/** what the server renders and what applies until the visitor picks (settings.json, /admin/settings) */
+const DEFAULT_THEME: Theme = settings.defaultTheme;
 
 function read(): Theme { return document.documentElement.dataset.theme === "light" ? "light" : "dark"; }
 function subscribe(cb: () => void) {
@@ -15,7 +18,7 @@ function subscribe(cb: () => void) {
 const STARS = Array.from({ length: 14 }, (_, i) => ({ x: (i * 67) % 100, y: (i * 37) % 55, d: (i % 5) * 0.12, s: 1 + (i % 3) }));
 
 export default function ThemeToggle({ className = "" }: { className?: string }) {
-  const theme = useSyncExternalStore(subscribe, read, () => "dark" as Theme);
+  const theme = useSyncExternalStore(subscribe, read, () => DEFAULT_THEME);
   const [sky, setSky] = useState<Theme | null>(null);
   const light = theme === "light";
 
