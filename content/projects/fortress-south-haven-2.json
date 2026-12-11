@@ -1,0 +1,30 @@
+{
+  "id": 439,
+  "slug": "fortress-south-haven-2",
+  "title": "Fortress South Haven | 2050 SFT Apartment | Bashundhara R/A",
+  "name": "Fortress South Haven",
+  "size": 2050,
+  "area": "Bashundhara R/A",
+  "status": "ongoing",
+  "image": "/images/South-heaven.jpg",
+  "gallery": [],
+  "description": [
+    "Project Name: Fortress South Haven",
+    "Address- Plot-4141, Road- 26, Block- N, Bashundhara R/A.",
+    "Facing- South Facing",
+    "Apartment Type- G+M+9",
+    "Unit- Single",
+    "Bedrooms-04",
+    "Bathrooms-04",
+    "Font Road- 25’ Wide Road",
+    "Parking-09",
+    "Flat Area- 2050 SFT",
+    "Land Size- 05 Katha"
+  ],
+  "date": "2025-11-05",
+  "featured": false,
+  "lat": 23.81374,
+  "lng": 90.456096,
+  "geo": "approx",
+  "order": 2
+}

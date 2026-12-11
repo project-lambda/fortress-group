@@ -1,0 +1,22 @@
+[
+  {
+    "slug": "concern-4",
+    "title": "Fortress Agro",
+    "image": "/images/Fortress-Agro.png"
+  },
+  {
+    "slug": "concern-3",
+    "title": "Fortress Foundation",
+    "image": "/images/Fortress-Foundation.png"
+  },
+  {
+    "slug": "concern-2",
+    "title": "Fortress Holdings Limited",
+    "image": "/images/Fortress-Holdings.png"
+  },
+  {
+    "slug": "concern1",
+    "title": "Fortress Real Estate",
+    "image": "/images/Fortress-Real-Estate.png"
+  }
+]

@@ -1,0 +1,43 @@
+{
+  "eyebrow": "Our story",
+  "title": "Built with",
+  "accent": "care.",
+  "image": "/images/Light-House.jpg",
+  "intro": [
+    "Fortress Group is a distinguished real estate company in Bangladesh, dedicated to upholding high standards and delivering exceptional quality. With a portfolio of over 35 residential projects situated in prime locations throughout Dhaka, we pride ourselves on ensuring client satisfaction and building lasting relationships with more than 500 clients. Our commitment to top-tier construction and premium finishing sets us apart in the industry, as we continue to contribute positively to the urban landscape."
+  ],
+  "chapters": [
+    {
+      "title": "A founder's conviction",
+      "image": "/images/Md-Gious-Uddin-Chairman.jpg",
+      "body": [
+        "Fortress began with Md. Gious Uddin, an entrepreneur, business mentor and market specialist who founded Fortress Holdings Ltd. and Fortress Real Estate Ltd. with one mission: to create high-quality, exclusive apartment complexes in the prime locations of Dhaka and other major cities of Bangladesh.",
+        "His promise to every customer was deliberately simple: transparency, integrity and excellence in all endeavours."
+      ]
+    },
+    {
+      "title": "Integrity as the principal asset",
+      "image": "/images/Signature.jpg",
+      "body": [
+        "In a sector where trust is hard-won, the group made honesty and quality its foundation. Skilled architects, engineers and craftsmen were brought together to build homes economically but never cheaply, exactly as the customer demanded.",
+        "That approach earned Fortress Holdings and Fortress Real Estate their reputation as symbols of integrity, trust and reliability in the housing sector."
+      ]
+    },
+    {
+      "title": "From Bashundhara to the lake",
+      "image": "/images/Jolshiri.jpg",
+      "body": [
+        "Today the portfolio counts 35 residential projects across Bashundhara R/A, Jolshiri Abashon, Purbachal, Shawdesh Sornali, Mirpur and Uttara, with more than 500 families already living in a Fortress home.",
+        "Each new address carries the same signature: structural quality, natural light and premium finishing, backed by ISO-certified management systems."
+      ]
+    },
+    {
+      "title": "A group, not just a developer",
+      "image": "/images/Fortress-Green-Touch-Sodesh-Sornali.jpg",
+      "body": [
+        "Fortress has grown into a family of 6 concerns spanning real estate, home solutions, agro and farms, trading and a foundation, united by one culture of building with care.",
+        "The next chapter is being written in Purbachal and Jolshiri, where lakeside towers like Fortress Green Touch raise the bar for what a Dhaka apartment can be."
+      ]
+    }
+  ]
+}

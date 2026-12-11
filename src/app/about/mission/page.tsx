@@ -4,15 +4,16 @@ import PageHeader from "@/components/PageHeader";
 import SubNav from "@/components/SubNav";
 import CTA from "@/components/CTA";
 import { Reveal } from "@/components/Reveal";
-import { ABOUT_LINKS, company, values } from "@/lib/data";
+import { ABOUT_LINKS, company, pages, values } from "@/lib/data";
 
 export const metadata: Metadata = { title: "Mission, Vision & Values" };
 
 export default function MissionPage() {
+  const page = pages.mission;
   return (
     <>
-      <PageHeader eyebrow="Mission, vision & values" title="What we" accent="stand for." image="/images/Purbachal.jpg">
-        Our vision and mission come to life through seven core values that drive every decision at Fortress Group.
+      <PageHeader eyebrow={page.eyebrow} title={page.title} accent={page.accent} image={page.image}>
+        {page.intro.map((t, i) => <p key={i}>{t}</p>)}
       </PageHeader>
       <SubNav links={ABOUT_LINKS} />
       <section className="mx-auto max-w-[1600px] px-5 md:px-10 py-24 grid lg:grid-cols-2 gap-12">
@@ -21,7 +22,7 @@ export default function MissionPage() {
           <p className="font-display text-3xl md:text-4xl font-light leading-snug">{company.mission}</p>
         </Reveal>
         <Reveal delay={0.1} className="relative overflow-hidden rounded-sm border hairline p-10 md:p-14">
-          <Image src="/images/Jolshiri.jpg" alt="" fill sizes="50vw" className="object-cover opacity-25" />
+          <Image src={page.visionImage} alt="" fill sizes="50vw" className="object-cover opacity-25" />
           <div className="relative">
             <p className="eyebrow mb-6">Our vision</p>
             <p className="font-display text-3xl md:text-4xl font-light leading-snug">{company.vision}</p>
@@ -30,7 +31,7 @@ export default function MissionPage() {
       </section>
       <section className="bg-sand text-ink py-24 md:py-32">
         <div className="mx-auto max-w-[1600px] px-5 md:px-10">
-          <Reveal className="mb-14 max-w-2xl"><p className="eyebrow mb-4">Seven core values</p><h2 className="font-display text-5xl md:text-6xl font-light leading-none">The code we <em className="text-gold">build by</em></h2></Reveal>
+          <Reveal className="mb-14 max-w-2xl"><p className="eyebrow mb-4">{page.valuesEyebrow}</p><h2 className="font-display text-5xl md:text-6xl font-light leading-none">{page.valuesTitle} <em className="text-gold">{page.valuesAccent}</em></h2></Reveal>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-8 gap-y-12">
             {values.map((v, i) => (
               <Reveal key={v.t} delay={(i % 4) * 0.08} className="border-t border-ink/15 pt-6">

@@ -1,0 +1,30 @@
+{
+  "id": 225,
+  "slug": "shwapno-chowa",
+  "title": "Fortress Shwapno Chowa | 2335 SFT. | Sodesh Sornali R/A",
+  "name": "Fortress Shwapno Chowa",
+  "size": 2335,
+  "area": "Shawdesh Sornali R/A",
+  "status": "upcoming",
+  "image": "/images/Shwapno-Chowa.jpg",
+  "gallery": [],
+  "description": [
+    "Project Name: Fortress Shwapno Chowa",
+    "Address- Plot-1,2,3,4 Road- 2,3, Block- A, Sodesh Sornali R/A .",
+    "Facing- North-South Facing",
+    "Apartment Type- B2+B1+G+M+18",
+    "Unit- 4",
+    "Bedrooms- 04",
+    "Bathrooms-04",
+    "Font Road- North side 25’ & South Side 30’ Wide Road",
+    "Parking-75",
+    "Flat Area- 2335 SFT",
+    "Land Size- 30 Katha"
+  ],
+  "date": "2025-08-26",
+  "featured": true,
+  "lat": 23.832812,
+  "lng": 90.457164,
+  "geo": "approx",
+  "order": 27
+}

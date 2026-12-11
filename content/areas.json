@@ -1,0 +1,32 @@
+[
+  {
+    "slug": "bashundhara-ra",
+    "name": "Bashundhara R/A",
+    "image": "/images/Bashundhara.jpg"
+  },
+  {
+    "slug": "jolshiri-abashon",
+    "name": "Jolshiri Abashon",
+    "image": "/images/Jolshiri.jpg"
+  },
+  {
+    "slug": "shawdesh",
+    "name": "Shawdesh Sornali R/A",
+    "image": "/images/Shawdesh.jpg"
+  },
+  {
+    "slug": "purbachal",
+    "name": "Purbachal R/A",
+    "image": "/images/Purbachal.jpg"
+  },
+  {
+    "slug": "mirpur",
+    "name": "Mirpur",
+    "image": "/images/Mirpur.jpg"
+  },
+  {
+    "slug": "uttara",
+    "name": "Uttara",
+    "image": "/images/Uttara.jpg"
+  }
+]

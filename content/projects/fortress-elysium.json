@@ -1,0 +1,29 @@
+{
+  "id": 218,
+  "slug": "fortress-elysium",
+  "title": "Fortress Elysium | 2850 SFT. | Jolshiri Abashon",
+  "name": "Fortress Elysium",
+  "size": 2850,
+  "area": "Jolshiri Abashon",
+  "status": "sale-ongoing",
+  "image": "/images/Elysium.jpg",
+  "gallery": [],
+  "description": [
+    "Project Name: Fortress Elysium",
+    "Address- Plot- 077, Road-401, Sector-9, Jolshiri Abashon",
+    "Apartment Type- G+M+8",
+    "Unit- Single",
+    "Bedrooms-04",
+    "Bathrooms-04",
+    "Font Road-40 ‘ Wide Road",
+    "Parking-01",
+    "Flat Area- 2850 SFT",
+    "Land Size- 05 Katha"
+  ],
+  "date": "2025-08-26",
+  "featured": true,
+  "lat": 23.810562,
+  "lng": 90.500948,
+  "geo": "approx",
+  "order": 29
+}

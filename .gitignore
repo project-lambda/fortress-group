@@ -40,3 +40,9 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+
+# generated from content/** by scripts/build-content.mjs
+/src/data/site.json
+
+# back office
+.backoffice-owner.txt

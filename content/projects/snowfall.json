@@ -1,0 +1,31 @@
+{
+  "id": 56,
+  "slug": "snowfall",
+  "title": "Fortress Snowfall | Bashundhara R/A",
+  "name": "Fortress Snowfall",
+  "size": null,
+  "area": "Bashundhara R/A",
+  "status": "completed",
+  "image": "/images/Snowfall.jpg",
+  "gallery": [],
+  "description": [
+    "Project Name: Fortress Snowfall",
+    "Address- Plot-2586, Road- 23, Block- M, Bashundhara R/A",
+    "Apartment Type- B+G+M+8",
+    "Unit- 2",
+    "Bedrooms- 04",
+    "Bathrooms-04",
+    "Font Road- North side 25’ & South Side 30’ Wide Road",
+    "Parking-18",
+    "Flat Area- 2610 SFT",
+    "Land Size- 10 Katha",
+    "Google Map",
+    "https://maps.app.goo.gl/A1WQbGjgvenMoVuG8"
+  ],
+  "date": "2025-08-07",
+  "featured": false,
+  "lat": 23.821316,
+  "lng": 90.451185,
+  "geo": "approx",
+  "order": 31
+}

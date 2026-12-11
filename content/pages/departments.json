@@ -1,0 +1,53 @@
+{
+  "eyebrow": "Departments",
+  "title": "How Fortress",
+  "accent": "is organised.",
+  "image": "/images/Signature.jpg",
+  "intro": [
+    "Six departments work side by side so that a Fortress home is designed, built, sold and cared for by the same standard."
+  ],
+  "departments": [
+    {
+      "icon": "megaphone",
+      "name": "Sales & Marketing",
+      "summary": "Guides every family from first visit to handover.",
+      "responsibilities": [],
+      "team": "sales"
+    },
+    {
+      "icon": "hardhat",
+      "name": "Engineering & Operations",
+      "summary": "Structural design, site execution and quality control under the Director (Operation & Chief Engineer).",
+      "responsibilities": [],
+      "team": "engineering"
+    },
+    {
+      "icon": "building",
+      "name": "Land & Development",
+      "summary": "Land sourcing, approvals and master planning for new addresses.",
+      "responsibilities": [],
+      "team": null
+    },
+    {
+      "icon": "headset",
+      "name": "Customer Care",
+      "summary": "After-sales service, documentation and home-care support.",
+      "responsibilities": [],
+      "team": null
+    },
+    {
+      "icon": "wallet",
+      "name": "Finance & Accounts",
+      "summary": "Payment plans, banking partners and financial reporting.",
+      "responsibilities": [],
+      "team": null
+    },
+    {
+      "icon": "scale",
+      "name": "Legal & Compliance",
+      "summary": "Title verification, registration and regulatory compliance.",
+      "responsibilities": [],
+      "team": null
+    }
+  ]
+}

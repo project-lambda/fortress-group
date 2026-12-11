@@ -1,0 +1,30 @@
+{
+  "id": 369,
+  "slug": "fortress-vervain-bashundhara-r-a",
+  "title": "Fortress Vervain | 2050 SFT | Bashundhara R/A",
+  "name": "Fortress Vervain",
+  "size": 2050,
+  "area": "Bashundhara R/A",
+  "status": "ongoing",
+  "image": "/images/Vervain-1.jpg",
+  "gallery": [],
+  "description": [
+    "Project Name: Fortress Vervain",
+    "Address- Plot-4719, Road- 20, Block- N, Bashundhara R/A.",
+    "Facing- South Facing",
+    "Apartment Type- G+M+9",
+    "Unit- Single",
+    "Bedrooms-04",
+    "Bathrooms-04",
+    "Font Road- 25’ Wide Road",
+    "Parking-09",
+    "Flat Area- 2050 SFT",
+    "Land Size- 05 Katha"
+  ],
+  "date": "2025-08-31",
+  "featured": false,
+  "lat": 23.813425,
+  "lng": 90.455414,
+  "geo": "approx",
+  "order": 8
+}

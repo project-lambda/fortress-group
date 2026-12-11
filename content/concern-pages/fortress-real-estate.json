@@ -1,0 +1,16 @@
+{
+  "slug": "fortress-real-estate",
+  "title": "Fortress Real Estate Ltd.",
+  "short": "Real Estate",
+  "sector": "Residential development",
+  "image": "/images/Fortress-Real-Estate.png",
+  "hero": "/images/Portia.jpg",
+  "tagline": "35+ residential projects across Dhaka's prime neighbourhoods.",
+  "status": "active",
+  "summary": [
+    "Fortress Real Estate Limited is the development arm of the group, responsible for the portfolio of over 35 residential projects in Bashundhara R/A, Jolshiri Abashon, Purbachal, Shawdesh Sornali, Mirpur and Uttara.",
+    "Its mission is to create high-quality, exclusive apartment complexes in prime locations across Dhaka and other major cities of Bangladesh, with top-tier construction and premium finishing.",
+    "More than 500 families have already received their homes, and the company is an ISO-certified organisation."
+  ],
+  "order": 1
+}

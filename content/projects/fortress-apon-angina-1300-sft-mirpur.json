@@ -1,0 +1,29 @@
+{
+  "id": 251,
+  "slug": "fortress-apon-angina-1300-sft-mirpur",
+  "title": "Fortress Apon Angina | 1300 SFT | Mirpur",
+  "name": "Fortress Apon Angina",
+  "size": 1300,
+  "area": "Mirpur",
+  "status": "completed",
+  "image": "/images/Apon-Anggina.jpg",
+  "gallery": [],
+  "description": [
+    "Project Name: Fortress Apon Angina (Mirpur)",
+    "Address- Monorawa Housing, Bawnia, Pallobi, Dhaka",
+    "Apartment Type- G+9",
+    "Unit- 2",
+    "Bedrooms- 03",
+    "Bathrooms-03",
+    "Font Road- North side 25’ & South Side 30’ Wide Road",
+    "Parking-18",
+    "Flat Area- 1300 SFT",
+    "Land Size- 10 Katha"
+  ],
+  "date": "2025-08-27",
+  "featured": false,
+  "lat": 23.827914,
+  "lng": 90.371319,
+  "geo": "approx",
+  "order": 25
+}

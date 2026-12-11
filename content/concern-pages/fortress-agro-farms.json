@@ -1,0 +1,14 @@
+{
+  "slug": "fortress-agro-farms",
+  "title": "Fortress Agro & Farms",
+  "short": "Agro & Farms",
+  "sector": "Agriculture",
+  "image": "/images/Fortress-Agro.png",
+  "hero": "/images/4.jpeg",
+  "tagline": "The group's agricultural venture.",
+  "status": "coming-soon",
+  "summary": [
+    "Fortress Agro & Farms is the group's agriculture and farming concern."
+  ],
+  "order": 3
+}

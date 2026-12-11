@@ -1,0 +1,52 @@
+{
+  "seo": {
+    "title": "Fortress Group — Premium Real Estate in Dhaka",
+    "description": "Fortress Group is a distinguished real estate company in Bangladesh, dedicated to upholding high standards and delivering exceptional quality. With a portfolio of over 35 residential projects situated in prime locations throughout Dhaka, we pride ourselves on ensuring client satisfaction and building lasting relationships with more than 500 clients. Our commitment to top-tier construction and premium finishing sets us apart in the industry, as we continue to contribute positively to the urban landscape.",
+    "ogImage": "/images/Light-House.jpg"
+  },
+  "defaultTheme": "dark",
+  "splash": {
+    "enabled": true,
+    "eyebrow": "Premium residences · Dhaka, Bangladesh",
+    "words": [
+      "Build",
+      "With",
+      "Care."
+    ]
+  },
+  "announcement": {
+    "enabled": false,
+    "text": "",
+    "href": ""
+  },
+  "stats": [
+    {
+      "value": 35,
+      "suffix": "+",
+      "label": "Residential projects"
+    },
+    {
+      "value": 500,
+      "suffix": "+",
+      "label": "Happy families"
+    },
+    {
+      "value": 6,
+      "suffix": "",
+      "label": "Prime locations in Dhaka"
+    },
+    {
+      "value": 20,
+      "suffix": "+",
+      "label": "Years of trust"
+    }
+  ],
+  "hero": {
+    "eyebrow": "Premium residences · Dhaka, Bangladesh",
+    "title": "Where Trust Becomes",
+    "accent": "Home.",
+    "subtitle": "Over 35 residential projects across Bashundhara, Jolshiri, Purbachal and beyond — crafted with top-tier construction and premium finishing for more than 500 families.",
+    "ctaLabel": "",
+    "ctaHref": ""
+  }
+}

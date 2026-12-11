@@ -1,0 +1,54 @@
+[
+  {
+    "slug": "md-ahsanul-ferdoush",
+    "name": "MD. Ahsanul Ferdoush",
+    "role": "Team Leader (Sales & Marketing)",
+    "image": "/images/Ahsanul-Ferdoush-2.jpg",
+    "bio": [
+      "Ahsanul Ferdoush is a dynamic and results-oriented Team Lead for Sales and Marketing, with a proven track record of driving revenue growth and building high-performing teams.",
+      "He excels in developing and executing strategic sales initiatives that capture market share and strengthen brand presence. His leadership is characterized by a focus on mentoring his team to exceed targets and deliver exceptional customer experiences.",
+      "A skilled strategist, Ahsanul effectively bridges the gap between the sales force and marketing campaigns, ensuring alignment to achieve overarching business objectives."
+    ],
+    "order": 0
+  },
+  {
+    "slug": "md-mahfuzur-rahman",
+    "name": "MD. Mahfuzur Rahman",
+    "role": "Deputy Manager (Sales & Marketing)",
+    "image": "/images/Mahfuzur-Rahman-1.jpg",
+    "bio": [],
+    "order": 1
+  },
+  {
+    "slug": "anis-ahmmad",
+    "name": "Anis Ahmmad",
+    "role": "Deputy Manager (Sales)",
+    "image": "/images/Anis-Ahmmad-1.jpg",
+    "bio": [],
+    "order": 2
+  },
+  {
+    "slug": "md-whiduzzaman-wahid",
+    "name": "MD. Whiduzzaman Wahid",
+    "role": "Deputy Manager (Sales)",
+    "image": "/images/Whiduzzaman.jpg",
+    "bio": [],
+    "order": 3
+  },
+  {
+    "slug": "s-m-rufsun-jany",
+    "name": "S.M. Rufsun Jany",
+    "role": "Asst. Manager (Sales)",
+    "image": "/images/Rufsun-1.jpg",
+    "bio": [],
+    "order": 4
+  },
+  {
+    "slug": "md-sohel-rana",
+    "name": "MD. Sohel Rana",
+    "role": "Senior Executive (Sales)",
+    "image": "/images/Sohel-Rana-2.jpg",
+    "bio": [],
+    "order": 5
+  }
+]

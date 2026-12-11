@@ -1,0 +1,31 @@
+{
+  "id": 270,
+  "slug": "fortress-tilottoma-jolshiri-abashon",
+  "title": "Fortress Tilottoma | 2850 SFT | Jolshiri Abashon",
+  "name": "Fortress Tilottoma",
+  "size": 2850,
+  "area": "Jolshiri Abashon",
+  "status": "ongoing",
+  "image": "/images/Tilottama.jpg",
+  "gallery": [],
+  "description": [
+    "Project Name: Fortress Tilottoma",
+    "Address- Plot- 041, Road-501, Sector-09, Jolshiri Abashon",
+    "Apartment Type- G+M+8",
+    "Unit- Single",
+    "Bedrooms-04",
+    "Bathrooms-04",
+    "Font Road-40 ‘ Wide Road",
+    "Parking-01",
+    "Flat Area- 2850 SFT",
+    "Land Size- 05 Katha",
+    "Google Location",
+    "https://maps.app.goo.gl/vzaxVUCxQ14S11av5"
+  ],
+  "date": "2025-08-27",
+  "featured": false,
+  "lat": 23.8153549,
+  "lng": 90.5033561,
+  "geo": "exact",
+  "order": 21
+}

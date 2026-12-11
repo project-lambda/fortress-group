@@ -1,0 +1,30 @@
+{
+  "id": 264,
+  "slug": "fortress-angelica-bashundhara-r-a",
+  "title": "Fortress Angelica | 2050 SFT | Bashundhara R/A",
+  "name": "Fortress Angelica",
+  "size": 2050,
+  "area": "Bashundhara R/A",
+  "status": "ongoing",
+  "image": "/images/Angelica.jpg",
+  "gallery": [],
+  "description": [
+    "Project Name: Fortress Angelica",
+    "Address- Plot-2258, Road- 43/A, Block- N, Bashundhara R/A",
+    "Facing- South Facing",
+    "Apartment Type- G+M+9",
+    "Unit- Single",
+    "Bedrooms-04",
+    "Bathrooms-04",
+    "Font Road- 25’ Wide Road",
+    "Parking-09",
+    "Flat Area- 2050 SFT",
+    "Land Size- 5 Katha"
+  ],
+  "date": "2025-08-27",
+  "featured": false,
+  "lat": 23.812397,
+  "lng": 90.455725,
+  "geo": "approx",
+  "order": 23
+}

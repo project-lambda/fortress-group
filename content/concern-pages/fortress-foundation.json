@@ -1,0 +1,14 @@
+{
+  "slug": "fortress-foundation",
+  "title": "Fortress Foundation",
+  "short": "Foundation",
+  "sector": "Social responsibility",
+  "image": "/images/Fortress-Foundation.png",
+  "hero": "/images/csr-1.jpg",
+  "tagline": "Giving back to the communities we build in.",
+  "status": "coming-soon",
+  "summary": [
+    "Fortress Foundation carries the group's community commitment: enriching the neighbourhoods Fortress builds in by promoting social and economic development."
+  ],
+  "order": 4
+}

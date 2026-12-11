@@ -1,0 +1,14 @@
+{
+  "slug": "fortress-traders",
+  "title": "Fortress Traders",
+  "short": "Traders",
+  "sector": "Trading & supply",
+  "image": null,
+  "hero": "/images/3.jpeg",
+  "tagline": "Sourcing and supply for the group.",
+  "status": "coming-soon",
+  "summary": [
+    "Fortress Traders is the trading and supply concern of the group."
+  ],
+  "order": 5
+}

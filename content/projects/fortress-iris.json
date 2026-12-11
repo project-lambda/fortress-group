@@ -1,0 +1,30 @@
+{
+  "id": 332,
+  "slug": "fortress-iris",
+  "title": "Fortress Iris | Bashundhara R/A",
+  "name": "Fortress Iris",
+  "size": null,
+  "area": "Bashundhara R/A",
+  "status": "ongoing",
+  "image": "/images/Iris-1.jpg",
+  "gallery": [],
+  "description": [
+    "Project Name: Fortress Iris",
+    "Address- Plot- 4614, Road- 21/A, Block- N, Bashundhara R/A",
+    "Facing- South Facing",
+    "Apartment Type- G+9",
+    "Unit- Single",
+    "Bedrooms-04",
+    "Bathrooms-04",
+    "Font Road-25‘ Wide Road",
+    "Parking-09",
+    "Flat Area- 2250 SFT",
+    "Land Size- 05 Katha"
+  ],
+  "date": "2025-08-31",
+  "featured": false,
+  "lat": 23.81337,
+  "lng": 90.456801,
+  "geo": "approx",
+  "order": 16
+}

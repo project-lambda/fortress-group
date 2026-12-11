@@ -1,0 +1,31 @@
+{
+  "id": 51,
+  "slug": "light-house",
+  "title": "Fortress Light House | Bashundhara R/A",
+  "name": "Fortress Light House",
+  "size": null,
+  "area": "Bashundhara R/A",
+  "status": "completed",
+  "image": "/images/Light-House.jpg",
+  "gallery": [],
+  "description": [
+    "Project Name: Fortress Light House",
+    "Address- Plot-235,236 Road- 05, Block- L, Bashundhara R/A",
+    "Apartment Type- G+9",
+    "Unit- 2",
+    "Bedrooms- 04",
+    "Bathrooms-04",
+    "Font Road- North side 25’ & South Side 30’ Wide Road",
+    "Parking-18",
+    "Flat Area- 2450 SFT",
+    "Land Size- 10 Katha",
+    "Google Map",
+    "https://maps.app.goo.gl/A1WQbGjgvenMoVuG8"
+  ],
+  "date": "2025-08-07",
+  "featured": false,
+  "lat": 23.814633,
+  "lng": 90.450514,
+  "geo": "approx",
+  "order": 32
+}

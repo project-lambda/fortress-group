@@ -1,0 +1,28 @@
+{
+  "id": 41,
+  "slug": "fortress-winterfall",
+  "title": "Fortress Marjan Palace | Uttara, Dhaka",
+  "name": "Fortress Marjan Palace",
+  "size": null,
+  "area": "Uttara",
+  "status": "completed",
+  "image": "/images/Marjan.jpg",
+  "gallery": [],
+  "description": [
+    "Project Name: Fortress Marjan Palace (Uttora)",
+    "Apartment Type- G+9",
+    "Unit- 2",
+    "Bedrooms- 03",
+    "Bathrooms-03",
+    "Font Road- North side 25’ & South Side 30’ Wide Road",
+    "Parking-18",
+    "Flat Area- 1500 SFT",
+    "Land Size- 10 Katha"
+  ],
+  "date": "2025-08-07",
+  "featured": false,
+  "lat": 23.869263,
+  "lng": 90.39764,
+  "geo": "approx",
+  "order": 34
+}

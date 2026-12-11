@@ -1,0 +1,31 @@
+{
+  "id": 58,
+  "slug": "syngenis-park",
+  "title": "Fortress Syngenis Park | Bashundhara R/A",
+  "name": "Fortress Syngenis Park",
+  "size": null,
+  "area": "Bashundhara R/A",
+  "status": "completed",
+  "image": "/images/SP.jpg",
+  "gallery": [],
+  "description": [
+    "Project Name: Fortress Syngenis Park",
+    "Address- Plot-2614, Road- 22/A, Block- M, Bashundhara R/A",
+    "Apartment Type- B+G+M+8",
+    "Unit- 2",
+    "Bedrooms- 04",
+    "Bathrooms-04",
+    "Font Road- North side 25’ & South Side 30’ Wide Road",
+    "Parking-18",
+    "Flat Area- 2610 SFT",
+    "Land Size- 10 Katha",
+    "Google Map",
+    "https://maps.app.goo.gl/Pg6ZfWz4ey8RbiZi8"
+  ],
+  "date": "2025-08-07",
+  "featured": false,
+  "lat": 23.820692,
+  "lng": 90.449189,
+  "geo": "approx",
+  "order": 30
+}

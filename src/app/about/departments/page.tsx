@@ -7,37 +7,40 @@ import SubNav from "@/components/SubNav";
 import ComingSoon from "@/components/ComingSoon";
 import CTA from "@/components/CTA";
 import { Reveal } from "@/components/Reveal";
-import { ABOUT_LINKS, directors, experts } from "@/lib/data";
+import { ABOUT_LINKS, directors, experts, pages } from "@/lib/data";
+import type { DEPARTMENT_ICONS } from "@/lib/schemas";
+
+const ICONS: Record<(typeof DEPARTMENT_ICONS)[number], typeof Megaphone> = { megaphone: Megaphone, hardhat: HardHat, building: Building2, headset: Headset, wallet: Wallet, scale: Scale };
 
 export const metadata: Metadata = { title: "Departments" };
 
-const depts = [
-  { icon: Megaphone, t: "Sales & Marketing", d: "Guides every family from first visit to handover.", people: experts.length },
-  { icon: HardHat, t: "Engineering & Operations", d: "Structural design, site execution and quality control under the Director (Operation & Chief Engineer).", people: 1 },
-  { icon: Building2, t: "Land & Development", d: "Land sourcing, approvals and master planning for new addresses." },
-  { icon: Headset, t: "Customer Care", d: "After-sales service, documentation and home-care support." },
-  { icon: Wallet, t: "Finance & Accounts", d: "Payment plans, banking partners and financial reporting." },
-  { icon: Scale, t: "Legal & Compliance", d: "Title verification, registration and regulatory compliance." },
-];
-
 export default function DepartmentsPage() {
+  const page = pages.departments;
   const ops = directors.find((d) => /Chief Engineer/i.test(d.role));
+  const people = (team: "sales" | "engineering" | null) => (team === "sales" ? experts.length : team === "engineering" ? (ops ? 1 : 0) : 0);
   return (
     <>
-      <PageHeader eyebrow="Departments" title="How Fortress" accent="is organised." image="/images/Signature.jpg">
-        Six departments work side by side so that a Fortress home is designed, built, sold and cared for by the same standard.
+      <PageHeader eyebrow={page.eyebrow} title={page.title} accent={page.accent} image={page.image}>
+        {page.intro.map((t, i) => <p key={i}>{t}</p>)}
       </PageHeader>
       <SubNav links={ABOUT_LINKS} />
       <section className="mx-auto max-w-[1600px] px-5 md:px-10 py-20">
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {depts.map((d, i) => (
-            <Reveal key={d.t} delay={(i % 3) * 0.08} className="rounded-sm border hairline bg-ink-2 p-8">
-              <d.icon size={20} className="text-gold mb-6" />
-              <h3 className="font-display text-2xl md:text-3xl font-light">{d.t}</h3>
-              <p className="mt-3 text-sm text-stone/70 leading-relaxed">{d.d}</p>
-              {d.people && <p className="mt-5 text-[10px] tracking-[0.25em] uppercase text-mist">{d.people} {d.people === 1 ? "profile" : "profiles"} online</p>}
-            </Reveal>
-          ))}
+          {page.departments.map((d, i) => {
+            const Icon = ICONS[d.icon];
+            const n = people(d.team);
+            return (
+              <Reveal key={d.name} delay={(i % 3) * 0.08} className="rounded-sm border hairline bg-ink-2 p-8">
+                <Icon size={20} className="text-gold mb-6" />
+                <h3 className="font-display text-2xl md:text-3xl font-light">{d.name}</h3>
+                <p className="mt-3 text-sm text-stone/70 leading-relaxed">{d.summary}</p>
+                {d.responsibilities.length > 0 && (
+                  <ul className="mt-4 space-y-1 text-sm text-stone/60">{d.responsibilities.map((r) => <li key={r}>· {r}</li>)}</ul>
+                )}
+                {n > 0 && <p className="mt-5 text-[10px] tracking-[0.25em] uppercase text-mist">{n} {n === 1 ? "profile" : "profiles"} online</p>}
+              </Reveal>
+            );
+          })}
         </div>
       </section>
       <section className="bg-sand text-ink py-20">

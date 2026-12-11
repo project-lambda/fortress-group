@@ -1,0 +1,16 @@
+{
+  "slug": "fortress-holdings",
+  "title": "Fortress Holdings Ltd.",
+  "short": "Holdings",
+  "sector": "Group holding company",
+  "image": "/images/Fortress-Holdings.png",
+  "hero": "/images/4.jpeg",
+  "tagline": "The parent company behind every Fortress address.",
+  "status": "active",
+  "summary": [
+    "Fortress Holdings Limited is the founding company of the group, established by Chairman Md. Gious Uddin. Together with Fortress Real Estate Limited it has already established itself in the housing sector of Bangladesh, consistently delivering customer satisfaction.",
+    "The company is committed to establishing a unique paradigm in housing, property management, land development and logistics services, introducing a new concept to the housing sector.",
+    "Its principal asset is integrity and honesty: ensuring quality while maintaining trust, with skilled architects, engineers and workers building quality homes as per the customer's demand."
+  ],
+  "order": 0
+}

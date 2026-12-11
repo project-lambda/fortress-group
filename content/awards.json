@@ -1,0 +1,26 @@
+[
+  {
+    "slug": "cantt",
+    "title": "Cantt",
+    "image": "/images/Cant-Fortress.png",
+    "description": ""
+  },
+  {
+    "slug": "20-years",
+    "title": "20 Years",
+    "image": "/images/2021-Fortress-Award.png",
+    "description": ""
+  },
+  {
+    "slug": "sales-ambassador",
+    "title": "Sales Ambassador",
+    "image": "/images/Sales-Embassador.png",
+    "description": ""
+  },
+  {
+    "slug": "iso",
+    "title": "ISO Certified Company",
+    "image": "/images/ISO-Fortress.png",
+    "description": "Fortress Group is proud to be an ISO certified company, a testament to our unwavering commitment to quality, consistency, and customer satisfaction. This internationally recognized certification validates that our management systems, operational processes, and service delivery meet the highest global standards of excellence. It means our clients can have complete confidence that they are partnering with an organization dedicated to continuous improvement and operational rigor in everything we do."
+  }
+]

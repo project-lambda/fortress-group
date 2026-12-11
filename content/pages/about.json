@@ -1,0 +1,49 @@
+{
+  "eyebrow": "About Fortress Group",
+  "title": "Built on",
+  "accent": "trust.",
+  "image": "/images/Light-House.jpg",
+  "intro": [
+    "Fortress Group is a distinguished real estate company in Bangladesh, dedicated to upholding high standards and delivering exceptional quality. With a portfolio of over 35 residential projects situated in prime locations throughout Dhaka, we pride ourselves on ensuring client satisfaction and building lasting relationships with more than 500 clients. Our commitment to top-tier construction and premium finishing sets us apart in the industry, as we continue to contribute positively to the urban landscape."
+  ],
+  "story": {
+    "eyebrow": "Our story",
+    "title": "Two decades of shaping",
+    "accent": "Dhaka's skyline.",
+    "paragraphs": [
+      "Founded by Md. Gious Uddin, Fortress Holdings Ltd. and Fortress Real Estate Ltd. set out with a simple mission: to create high-quality, exclusive apartment complexes in the prime locations of Dhaka and other major cities of Bangladesh.",
+      "Today the group spans real estate, home solutions, agro farms, trading and a foundation — united by the same promise to every customer: transparency, integrity and excellence in all endeavours."
+    ],
+    "images": [
+      {
+        "src": "/images/Snowfall.jpg",
+        "alt": "Fortress Snowfall"
+      },
+      {
+        "src": "/images/SP.jpg",
+        "alt": "Syngenis Park"
+      },
+      {
+        "src": "/images/Marjan.jpg",
+        "alt": "Marjan Palace"
+      }
+    ]
+  },
+  "teaser": {
+    "eyebrow": "About Fortress Group",
+    "title": "A distinguished name in Bangladesh real estate, built on",
+    "accent": "integrity.",
+    "badgeValue": "ISO",
+    "badgeLabel": "Certified company",
+    "images": [
+      {
+        "src": "/images/Bashundhara.jpg",
+        "alt": "Bashundhara"
+      },
+      {
+        "src": "/images/Jolshiri.jpg",
+        "alt": "Jolshiri"
+      }
+    ]
+  }
+}
