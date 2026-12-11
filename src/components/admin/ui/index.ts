@@ -1,0 +1,20 @@
+// Back-office UI kit (docs/back-office-plan.md section 7). Light, dense, brand gold #157a61, system font.
+export { default as Button, type ButtonProps } from "./Button";
+export { default as Input, type InputProps } from "./Input";
+export { default as Textarea, type TextareaProps } from "./Textarea";
+export { default as Select, type SelectProps, type SelectOption } from "./Select";
+export { default as Switch, type SwitchProps } from "./Switch";
+export { default as Field, type FieldProps } from "./Field";
+export { default as Card, type CardProps } from "./Card";
+export { default as Table, type TableProps, type Column } from "./Table";
+export { default as Tabs, type TabsProps, type Tab } from "./Tabs";
+export { default as Dialog, type DialogProps } from "./Dialog";
+export { default as Confirm, type ConfirmProps } from "./Confirm";
+export { ToastProvider, useToast, type ToastType } from "./Toast";
+export { default as EmptyState, type EmptyStateProps } from "./EmptyState";
+export { default as SlugInput, slugify, isValidSlug, type SlugInputProps } from "./SlugInput";
+export { default as ParagraphsEditor, splitParagraphs, joinParagraphs, type ParagraphsEditorProps } from "./ParagraphsEditor";
+export { default as ListEditor, moveItem, type ListEditorProps, type ListEditorHelpers } from "./ListEditor";
+export { default as ImagePicker, ImageLibraryDialog, prepareImage, formatBytes, type ImagePickerProps } from "./ImagePicker";
+export { default as StatusBadge, STATUS_TONE, statusLabel, type StatusBadgeProps, type Tone } from "./StatusBadge";
+export { default as PageHeader, type PageHeaderProps, type Crumb } from "./PageHeader";
