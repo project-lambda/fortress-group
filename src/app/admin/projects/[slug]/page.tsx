@@ -9,6 +9,9 @@ import { SLUG_RE } from "@/lib/schemas";
 import { readDoc } from "@/server/content";
 
 export const metadata: Metadata = { title: "Edit project" };
+// The admin shell (AdminChrome) reads usePathname() outside Suspense; on a dynamic segment that blocks prerendering,
+// so this route is allowed to block (the editor is request-time data anyway). Drop this once the shell streams its nav.
+export const instant = false;
 
 type Params = Promise<{ slug: string }>;
 
