@@ -11,6 +11,7 @@ export default function Awards() {
           {awards.map((a, i) => (
             <Reveal key={a.slug} delay={i * 0.08} className="group relative aspect-square rounded-sm border hairline bg-ink-2 p-5 flex items-center justify-center hover:border-gold/50 transition-colors">
               {a.image && <Image src={a.image} alt={a.title} fill sizes="200px" className="object-contain p-5" />}
+              {a.year && <span className="absolute bottom-2 right-3 text-[10px] tracking-[0.25em] text-mist">{a.year}</span>}
             </Reveal>
           ))}
         </div>
