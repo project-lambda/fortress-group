@@ -8,11 +8,13 @@ import type { Area } from "@/lib/data";
 
 export default function AreasGrid({ areas }: { areas: Area[] }) {
   const [active, setActive] = useState(0);
+  if (areas.length === 0) return null;
+  const current = areas[Math.min(active, areas.length - 1)];
   return (
     <section className="relative py-24 md:py-36 overflow-hidden">
       <AnimatePresence mode="sync">
-        <motion.div key={areas[active].slug} className="absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 1 }}>
-          <Image src={areas[active].image} alt="" fill sizes="100vw" className="object-cover opacity-30" />
+        <motion.div key={current.slug} className="absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 1 }}>
+          <Image src={current.image} alt="" fill sizes="100vw" className="object-cover opacity-30" />
         </motion.div>
       </AnimatePresence>
       <div className="absolute inset-0 bg-gradient-to-b from-ink via-ink/70 to-ink" />
