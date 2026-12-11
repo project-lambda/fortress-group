@@ -46,3 +46,5 @@ next-env.d.ts
 
 # back office
 .backoffice-owner.txt
+
+!.env.example

@@ -67,23 +67,28 @@ content/
   awards.json             [{slug,title,image,description,year?}]
   concerns.json           [{slug,title,image}]           (logo strip)
   directors.json          [{slug,name,role,image,bio[],order}]
-  experts.json            [{slug,name,role,image,bio[],order}]
-  projects/<slug>.json    Project (see src/lib/schemas/project.ts), one file per project
-  news/<slug>.json        {slug,title,image,date,excerpt,body[],published}
-  concern-pages/<slug>.json  ConcernPage
-  pages/story.json        {eyebrow,title,intro[],milestones[{year,text}],image}
-  pages/mission.json      {mission,vision,eyebrow,title}
-  pages/chairman.json     {name,role,image,eyebrow,title,message[],signature}
-  pages/advisors.json     {eyebrow,title,intro[],advisors[{name,role,bio}]}
-  pages/departments.json  {eyebrow,title,intro[],departments[{name,summary,responsibilities[]}]}
-  pages/csr.json          {eyebrow,title,intro[],initiatives[{title,text,image}],hero}
-  pages/about.json        {eyebrow,title,intro[],highlights[]}   (About Us landing + home teaser)
-  pages/contact.json      {eyebrow,title,intro,hours,officeNote}
+  experts.json            [{slug,name,role,image,bio[],order}]       (order replaces the old role-rank sort)
+  projects/<slug>.json    Project (see src/lib/schemas/project.ts) + order, one file per project
+  news/<slug>.json        {slug,title,image,date,excerpt,body[],published}   (unpublished items never reach site.json)
+  concern-pages/<slug>.json  ConcernPage + order
+  pages/about.json        header{eyebrow,title,accent,image,intro[]} + story{eyebrow,title,accent,paragraphs[],images[{src,alt}]}
+                          + teaser{eyebrow,title,accent,badgeValue,badgeLabel,images[{src,alt}]}   (About Us landing + home teaser)
+  pages/story.json        header + chapters[{title,image,body[]}]
+  pages/mission.json      header + visionImage, valuesEyebrow, valuesTitle, valuesAccent   (mission/vision text is company.json)
+  pages/chairman.json     header + portrait, personSlug, name, role, quote, message[], signature
+  pages/advisors.json     header + advisors[{name,role,bio}]            (the page lists the directors first)
+  pages/departments.json  header + departments[{icon,name,summary,responsibilities[],team:"sales"|"engineering"|null}]
+  pages/csr.json          header + photo, commitmentsEyebrow, initiatives[{title,text,image}]
+  pages/contact.json      {eyebrow,title,accent,image,intro,hours,officeNote}
+
+  "header" = {eyebrow,title,accent,image,intro[]}: every editorial page renders <PageHeader eyebrow title accent image>
+  with intro paragraphs below. The exact shapes are the zod schemas in src/lib/schemas/pages.ts.
 ```
 
 The generator maps each file to the key the components already use (`projects` is the
-array of `projects/*.json` sorted by `order` then `date`; `news` likewise; `pages.*` is a
-new object). Where a page currently hardcodes copy in TSX, the foundation session moves that
+array of `projects/*.json` sorted by `order` then newest `date`; `news` is the published items
+newest first; `concernPages`, `directors` and `experts` sort by `order`; `pages.*` is a new
+object; `settings` is `settings.json`; `areas[].count` is derived). Where a page currently hardcodes copy in TSX, the foundation session moves that
 copy into these files verbatim so the public site renders identically.
 
 ## 5. Private repo `project-lambda/fortress-backoffice`
@@ -119,8 +124,11 @@ an agent. The owner creates the PAT and adds it with `vercel env add`.
 ## 7. Code layout
 
 ```
-src/app/admin/layout.tsx          shell: sidebar, top bar, toasts (foundation)
+src/app/(site)/**                 the public site (its own root layout; moved here by the foundation so /admin
+                                  can have a separate root layout without navbar, splash and smooth scroll)
+src/app/admin/layout.tsx          admin root layout: sidebar, top bar, toasts (foundation)
 src/app/admin/login/page.tsx      (foundation)
+src/app/admin/ui-kit/page.tsx     every UI kit component live; ImagePicker upload harness (foundation)
 src/app/admin/page.tsx            dashboard (S5)
 src/app/admin/projects/**         (S2)
 src/app/admin/media/**            (S2)
@@ -143,6 +151,8 @@ src/server/github.ts              REST client: getFile, putFile, deleteFile, get
 src/server/content.ts             readDoc/readCollection/writeDoc/deleteDoc/moveDoc with sha
                                   handling, retries on 409, `content:` commit messages (foundation)
 src/server/auth.ts                users, login, session cookie, requireUser(), hashPassword (foundation)
+src/server/session.ts             jose sign/verify shared by proxy.ts and auth.ts (foundation)
+src/server/actions/auth.ts        login / signOut (foundation); actions/media.ts listImages / uploadImage / getImageUsages (foundation)
 src/server/media.ts               listImages (tree), uploadImage(base64), deleteImage, usages (foundation; S2 extends)
 src/server/actions/*.ts           server actions per module, each file owned by one session
 src/lib/schemas/{project,company,settings,people,news,pages,concern,award,area,lead,user}.ts + index.ts
@@ -150,15 +160,17 @@ src/lib/schemas/{project,company,settings,people,news,pages,concern,award,area,l
 src/components/admin/ui/*         Button, Input, Textarea, Select, Switch, Field, Card, Table,
                                   Tabs, Dialog, Confirm, Toast, EmptyState, SlugInput, ParagraphsEditor,
                                   ListEditor (sortable), ImagePicker, StatusBadge, PageHeader (foundation)
-src/components/admin/*            module components (owned per session)
+src/components/admin/*            module components (owned per session); AdminChrome, AdminConfig (useAdminConfig,
+                                  useImageUrl), UserMenu, LoginForm, Stub, nav.ts, UiKitDemo are foundation
 scripts/build-content.mjs         generator (foundation)
 scripts/bootstrap-backoffice.mjs  private repo + first owner (foundation)
 scripts/migrate-site-json.mjs     one-off split of src/data/site.json (foundation, deleted after)
 ```
 
-Static export: the apps workflow deletes `src/app/admin src/app/api src/server src/proxy.ts`
-before `npm run build`. Nothing under `src/app` outside those folders may import from
-`src/server`.
+Static export: the apps workflow deletes `src/app/admin src/app/api src/server src/components/admin
+src/proxy.ts` before `npm run build` (admin components import server actions, so they go too). Nothing under `src/app/(site)` or `src/components` outside `admin/` may
+import from `src/server`. Relative imports inside `src/lib/schemas` carry the `.ts` extension
+(`allowImportingTsExtensions`) so `scripts/build-content.mjs` can load the schemas directly in Node.
 
 ## 8. Sessions and ownership
 
@@ -177,13 +189,14 @@ checks) and `/admin/media` (grid with usage counts, upload with client-side resi
 
 **S3 Company, Pages & Settings** — `/admin/company`, `/admin/pages/*` for every file in
 `content/pages` plus `concern-pages` and the `concerns` logo strip, `/admin/settings`. Public
-side: `Splash`, theme default, announcement bar and `stats` read from `settings.json`
-(touches `src/app/layout.tsx`, `src/components/Splash.tsx`, `Stats.tsx`, `Hero.tsx` only).
+side: `Splash`, theme default, announcement bar and hero copy read from `settings.json`
+(touches `src/app/(site)/layout.tsx`, `src/components/Splash.tsx`, `Hero.tsx` only; `stats` already
+comes from `settings.stats` through `src/lib/data.ts`).
 
 **S4 People, News, Awards, Areas** — `/admin/people` (directors and experts, order, bio,
 photo), `/admin/news` (CRUD, body paragraphs, published flag) plus a public `/news/[slug]`
 page and excerpt on `/news`, `/admin/awards`, `/admin/areas` (count derived). Public files
-touched: `src/app/news/**`, `src/app/team/**`, `src/components/Awards.tsx`, `Experts.tsx`,
+touched: `src/app/(site)/news/**`, `src/app/(site)/team/**`, `src/components/Awards.tsx`, `Experts.tsx`,
 `AreasGrid.tsx` only.
 
 **S5 Leads, Publish, Dashboard, Users** — `/api/lead` creates an issue (honeypot, size
@@ -195,8 +208,9 @@ activity), `/admin/activity` (commit log), `/admin/settings/users` (add, remove,
 password, change own password).
 
 Each feature session: branch `backoffice/<module>`, its own worktree, touches only its files
-plus appended lines in `src/lib/schemas/index.ts`, `src/app/admin/layout.tsx` nav labels only
-if a label is wrong, no changes to foundation files (ask the parent session instead). Done
+plus appended lines in `src/lib/schemas/index.ts`, `src/components/admin/nav.ts` labels only
+if a label is wrong, no changes to foundation files (ask the parent session instead). Each
+replaces the stub `page.tsx` of its routes. Local run: README section "Back office". Done
 when `npm run lint` and `npm run build` pass and every screen was exercised in the browser
 against a throwaway `CONTENT_BRANCH`.
 

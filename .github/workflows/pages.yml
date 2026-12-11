@@ -10,6 +10,8 @@ on:
 jobs:
   notify:
     runs-on: ubuntu-latest
+    # Content saves from the back office commit as "content: ..." and are published from /admin/publish instead.
+    if: github.event_name == 'workflow_dispatch' || !startsWith(github.event.head_commit.message, 'content:')
     steps:
       - name: Trigger apps deploy
         env:
