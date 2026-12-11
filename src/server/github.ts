@@ -386,3 +386,48 @@ export async function commitFiles(files: CommitFile[], message: string, author: 
     return { commitSha: await attempt(), shas };
   }
 }
+
+// Appended by the Leads / Publish module (S5): labels, single issue and run lookups
+
+export interface LabelSpec {
+  name: string;
+  /** 6 hex digits without "#" */
+  color?: string;
+  description?: string;
+}
+
+/** Create labels that do not exist yet; a label that already exists (422) is left as it is. */
+export async function ensureLabels(labels: LabelSpec[], repo = BACKOFFICE_REPO): Promise<void> {
+  for (const l of labels) {
+    try {
+      await gh<unknown>("POST", `/repos/${repo}/labels`, { name: l.name, color: l.color ?? "ededed", description: l.description ?? "" });
+    } catch (e) {
+      if (e instanceof GitHubError && e.code === "validation") continue;
+      throw e;
+    }
+  }
+}
+
+/** One issue by number; null when it does not exist (or is a pull request). */
+export async function getIssue(number: number, repo = BACKOFFICE_REPO): Promise<Issue | null> {
+  try {
+    const i = await gh<Issue & { pull_request?: unknown }>("GET", `/repos/${repo}/issues/${number}`);
+    return i.pull_request ? null : i;
+  } catch (e) {
+    if (e instanceof GitHubError && e.code === "not-found") return null;
+    throw e;
+  }
+}
+
+/** Fields of a run that listRuns' WorkflowRun does not type but GitHub always sends. */
+export interface WorkflowRunDetail extends WorkflowRun {
+  run_started_at: string;
+  display_title: string;
+  head_sha: string;
+  head_branch: string | null;
+}
+
+/** One workflow run by id (status, conclusion, start time). */
+export async function getRun(id: number, repo = PUBLISH_REPO): Promise<WorkflowRunDetail> {
+  return gh<WorkflowRunDetail>("GET", `/repos/${repo}/actions/runs/${id}`);
+}

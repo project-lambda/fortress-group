@@ -25,7 +25,7 @@ export default function LeadForm({
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
   const [delivered, setDelivered] = useState(true);
-  const [form, setForm] = useState({ name: "", phone: "", email: "", project: project ?? "", message: initialMessage, company: "" });
+  const [form, setForm] = useState({ name: "", phone: "", email: "", project: project ?? "", message: initialMessage, website: "" });
   const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => setForm((f) => ({ ...f, [k]: e.target.value }));
 
   async function submit(e: React.FormEvent) {
@@ -58,7 +58,10 @@ export default function LeadForm({
         </motion.div>
       ) : (
         <motion.form key="form" initial={{ opacity: 0 }} animate={{ opacity: 1 }} onSubmit={submit} className={compact ? "space-y-3" : "grid sm:grid-cols-2 gap-4"} noValidate>
-          <input tabIndex={-1} autoComplete="off" value={form.company} onChange={set("company")} name="company" className="hidden" aria-hidden />
+          {/* Honeypot: hidden from people, filled by bots; the API drops the submission silently. */}
+          <div className="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
+            <input tabIndex={-1} autoComplete="off" value={form.website} onChange={set("website")} name="website" placeholder="Website" aria-hidden="true" />
+          </div>
           <input required value={form.name} onChange={set("name")} placeholder="Your name" autoComplete="name" className={input} />
           <input required value={form.phone} onChange={set("phone")} type="tel" placeholder="Phone number" autoComplete="tel" className={input} />
           {!compact && <input value={form.email} onChange={set("email")} type="email" placeholder="Email (optional)" autoComplete="email" className={`${input} sm:col-span-2`} />}
