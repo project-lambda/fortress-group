@@ -2,7 +2,7 @@ import "server-only";
 import { cache } from "react";
 import type { z } from "zod";
 import { COLLECTIONS, DOCS, SLUG_RE, type CollectionName, type DocName } from "@/lib/schemas";
-import { deleteFile, getFile, getTree, putFile, type Author } from "./github";
+import { commitFiles, deleteFile, getFile, getTree, putFile, type Author, type CommitFile } from "./github";
 
 // Typed access to the content/ layout (docs/back-office-plan.md section 4) on CONTENT_REPO/CONTENT_BRANCH.
 // Paths are content-relative without ".json": "company", "pages/story", "projects/fortress-elysium".
@@ -168,4 +168,55 @@ export const readAllContent = cache(async (): Promise<{ path: string; text: stri
 export async function findReferences(needle: string): Promise<string[]> {
   const all = await readAllContent();
   return all.filter((f) => f.text.includes(JSON.stringify(needle).slice(1, -1))).map((f) => f.path);
+}
+
+// ---------------------------------------------------------------------------
+// Several documents in one commit (plan section 9: renaming rewrites references; reordering touches every file)
+
+/** One document to write (`data` is validated against the path's schema) or, with `data: null`, to delete. */
+export interface DocWrite {
+  path: ContentPath;
+  data: unknown;
+}
+
+/** Validate a document and return the file as it will be committed. */
+export function serializeDoc(path: ContentPath, data: unknown): { path: string; content: string } {
+  const schema = schemaFor(path);
+  const parsed = schema.safeParse(data);
+  if (!parsed.success) throw new ContentError(`Invalid ${describe(path)}: ${parsed.error.issues.map((i) => `${i.path.join(".") || "value"}: ${i.message}`).join("; ")}`);
+  const item = parsePath(path);
+  if (item && (parsed.data as { slug?: string }).slug !== item.slug) throw new ContentError(`The document's slug must be "${item.slug}" to be stored at content/${path}.json`);
+  return { path: filePath(path), content: JSON.stringify(parsed.data, null, 2) + "\n" };
+}
+
+/**
+ * Write (and delete) several documents as ONE `content:` commit through the Git Data API. Every entry is validated
+ * first, so nothing is committed when one of them is invalid. `opts.files` adds non-content files (an image move)
+ * to the same commit. Returns the new blob sha of every written content path, keyed like `entries[].path`.
+ */
+export async function writeDocs(entries: DocWrite[], author: Author, message: string, opts: { files?: CommitFile[] } = {}): Promise<{ commitSha: string; shas: Record<string, string> }> {
+  const files: CommitFile[] = entries.map((e) => (e.data === null ? { path: filePath(e.path), content: null } : serializeDoc(e.path, e.data)));
+  const r = await commitFiles([...files, ...(opts.files ?? [])], `content: ${message}`, author);
+  const shas: Record<string, string> = {};
+  for (const e of entries) if (e.data !== null) shas[e.path] = r.shas[filePath(e.path)];
+  return { commitSha: r.commitSha, shas };
+}
+
+const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/**
+ * Every content document that references `from` (a path such as "/images/old.jpg" or "/projects/old-slug"),
+ * with the reference replaced by `to`, ready for writeDocs. A match must not continue with a slug character, so
+ * "/projects/iris" leaves "/projects/iris-two" alone. `exclude` skips paths the caller rewrites itself.
+ */
+export async function rewriteReferences(from: string, to: string, exclude: string[] = []): Promise<DocWrite[]> {
+  const re = new RegExp(escapeRe(JSON.stringify(from).slice(1, -1)) + "(?![a-z0-9-])", "g");
+  const all = await readAllContent();
+  const out: DocWrite[] = [];
+  for (const f of all) {
+    if (exclude.includes(f.path) || !re.test(f.text)) continue;
+    const text = f.text.replace(re, JSON.stringify(to).slice(1, -1));
+    out.push({ path: f.path as ContentPath, data: parseJson(f.path, text) });
+  }
+  return out;
 }
