@@ -313,3 +313,76 @@ export async function listCommits(
   if (opts.until) q.set("until", opts.until);
   return gh<Commit[]>("GET", `/repos/${opts.repo ?? CONTENT_REPO}/commits?${q}`);
 }
+
+// ---------------------------------------------------------------------------
+// Git Data API: several files in one commit (reorder 35 projects, rename an image and rewrite its references)
+
+export type CommitFile =
+  /** write `content` at `path`; `null` deletes the file */
+  | { path: string; content: string | Uint8Array | null }
+  /** place an existing blob at `path` (moves or copies a binary file without downloading it) */
+  | { path: string; blobSha: string };
+
+type TreeItem = { path: string; mode: "100644"; type: "blob"; sha: string | null };
+
+/** Run `fn` over `items` with at most `limit` in flight, keeping the order. */
+async function mapLimit<T, R>(items: T[], limit: number, fn: (item: T) => Promise<R>): Promise<R[]> {
+  const out: R[] = new Array(items.length);
+  let next = 0;
+  const worker = async () => {
+    while (next < items.length) {
+      const i = next++;
+      out[i] = await fn(items[i]);
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
+  return out;
+}
+
+/**
+ * Commit several files at once on `ref.branch` (default CONTENT_BRANCH): reads the branch head, uploads one blob per
+ * file, builds a tree on top of the head's tree (`content: null` removes the path), creates the commit with the admin
+ * as author and committer, and fast-forwards the ref. If the branch moved meanwhile the whole sequence is retried
+ * once on the new head. Returns the commit sha and the blob sha of every written path (same value the Contents API
+ * reports as the file's `sha`).
+ */
+export async function commitFiles(files: CommitFile[], message: string, author: Author, ref: RepoRef = {}): Promise<{ commitSha: string; shas: Record<string, string> }> {
+  const repo = ref.repo ?? CONTENT_REPO;
+  const branch = ref.branch ?? CONTENT_BRANCH;
+  if (files.length === 0) throw new GitHubError(422, "validation", "Nothing to commit");
+  const seen = new Set<string>();
+  for (const f of files) {
+    if (seen.has(f.path)) throw new GitHubError(422, "validation", `${f.path} appears twice in the same commit`);
+    seen.add(f.path);
+  }
+  const who = { name: `${author.name} via back office`, email: author.email, date: new Date().toISOString() };
+
+  // Blobs do not depend on the head, so upload them once and reuse them on a retry.
+  const shas: Record<string, string> = {};
+  const items = await mapLimit(files, 12, async (f): Promise<TreeItem> => {
+    if ("blobSha" in f) {
+      shas[f.path] = f.blobSha;
+      return { path: f.path, mode: "100644", type: "blob", sha: f.blobSha };
+    }
+    if (f.content === null) return { path: f.path, mode: "100644", type: "blob", sha: null };
+    const blob = await gh<{ sha: string }>("POST", `/repos/${repo}/git/blobs`, { content: toBase64(f.content), encoding: "base64" });
+    shas[f.path] = blob.sha;
+    return { path: f.path, mode: "100644", type: "blob", sha: blob.sha };
+  });
+
+  const attempt = async (): Promise<string> => {
+    const head = await gh<{ object: { sha: string } }>("GET", `/repos/${repo}/git/ref/heads/${branch}`);
+    const headCommit = await gh<{ tree: { sha: string } }>("GET", `/repos/${repo}/git/commits/${head.object.sha}`);
+    const tree = await gh<{ sha: string }>("POST", `/repos/${repo}/git/trees`, { base_tree: headCommit.tree.sha, tree: items });
+    const commit = await gh<{ sha: string }>("POST", `/repos/${repo}/git/commits`, { message, tree: tree.sha, parents: [head.object.sha], author: who, committer: who });
+    await gh<unknown>("PATCH", `/repos/${repo}/git/refs/heads/${branch}`, { sha: commit.sha, force: false });
+    return commit.sha;
+  };
+  const refMoved = (e: unknown) => e instanceof GitHubError && (e.code === "conflict" || (e.code === "validation" && /fast.forward|reference/i.test(e.message)));
+  try {
+    return { commitSha: await attempt(), shas };
+  } catch (e) {
+    if (!refMoved(e)) throw e;
+    return { commitSha: await attempt(), shas };
+  }
+}
