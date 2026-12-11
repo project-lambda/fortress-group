@@ -4,7 +4,12 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
-import type { Project } from "@/lib/data";
+import { settings, type Project } from "@/lib/data";
+
+// Copy comes from settings.json (/admin/settings): each title word lands on its own line, the accent in gold italics.
+const HERO = settings.hero;
+const TITLE_WORDS = HERO.title.split(/\s+/).filter(Boolean);
+const CTA = HERO.ctaLabel && HERO.ctaHref ? { label: HERO.ctaLabel, href: HERO.ctaHref } : null;
 
 export default function Hero({ slides }: { slides: Project[] }) {
   const [i, setI] = useState(0);
@@ -30,29 +35,36 @@ export default function Hero({ slides }: { slides: Project[] }) {
 
       <motion.div style={{ opacity }} className="relative z-10 mx-auto flex h-full max-w-[1600px] flex-col justify-end px-5 md:px-10 pb-16 md:pb-24">
         <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.2, duration: 1 }} className="eyebrow mb-6">
-          Premium residences · Dhaka, Bangladesh
+          {HERO.eyebrow}
         </motion.p>
         <h1 className="font-display font-light leading-[0.92] tracking-tight text-[13vw] sm:text-[9vw] lg:text-[7.5vw] max-w-5xl">
-          {["Where", "Trust", "Becomes"].map((w, k) => (
-            <span key={w} className="block overflow-hidden">
+          {TITLE_WORDS.map((w, k) => (
+            <span key={`${w}-${k}`} className="block overflow-hidden">
               <motion.span className="block" initial={{ y: "110%" }} animate={{ y: 0 }} transition={{ delay: 1.3 + k * 0.12, duration: 1.1, ease: [0.16, 1, 0.3, 1] }}>
                 {w}
               </motion.span>
             </span>
           ))}
-          <span className="block overflow-hidden">
-            <motion.em className="block text-gold not-italic font-display italic" initial={{ y: "110%" }} animate={{ y: 0 }} transition={{ delay: 1.66, duration: 1.1, ease: [0.16, 1, 0.3, 1] }}>
-              Home.
-            </motion.em>
-          </span>
+          {HERO.accent && (
+            <span className="block overflow-hidden">
+              <motion.em className="block text-gold not-italic font-display italic" initial={{ y: "110%" }} animate={{ y: 0 }} transition={{ delay: 1.3 + TITLE_WORDS.length * 0.12, duration: 1.1, ease: [0.16, 1, 0.3, 1] }}>
+                {HERO.accent}
+              </motion.em>
+            </span>
+          )}
         </h1>
 
         <div className="mt-10 flex flex-col md:flex-row md:items-end justify-between gap-8">
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2, duration: 1 }} className="max-w-md text-sm md:text-base leading-relaxed text-stone/80">
-            Over 35 residential projects across Bashundhara, Jolshiri, Purbachal and beyond — crafted with top-tier construction and premium finishing for more than 500 families.
+            {HERO.subtitle}
           </motion.p>
 
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 2.1, duration: 1 }} className="flex items-center gap-6">
+            {CTA && (
+              <Link href={CTA.href} className="inline-flex items-center gap-2 rounded-full border border-gold/70 bg-ink/40 backdrop-blur px-5 py-2 text-xs tracking-[0.2em] uppercase text-gold-2 hover:bg-gold hover:text-ink transition-all duration-500">
+                {CTA.label}
+              </Link>
+            )}
             <div className="hidden md:block text-right">
               <p className="eyebrow mb-1">Now showing</p>
               <AnimatePresence mode="wait">

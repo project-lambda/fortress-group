@@ -2,12 +2,12 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
+import { settings } from "@/lib/data";
 
-const WORDS = [
-  { t: "Build", x: "0%" },
-  { t: "With", x: "18%" },
-  { t: "Care.", x: "40%", gold: true },
-];
+// Copy comes from settings.json (/admin/settings): the words step in from the left, the last one in gold italics.
+const SPLASH = settings.splash;
+const STEP_X = ["0%", "18%", "40%"];
+const WORDS = SPLASH.words.map((t, i, all) => ({ t, x: STEP_X[i] ?? `${Math.min(40 + (i - 2) * 12, 64)}%`, gold: i === all.length - 1 }));
 
 // Stylised tower: outline, floor plates, balconies, crown — drawn stroke by stroke
 const TOWER = {
@@ -21,9 +21,10 @@ const TOWER = {
 };
 
 export default function Splash() {
-  const [done, setDone] = useState(false);
+  const [done, setDone] = useState(!SPLASH.enabled);
   const [count, setCount] = useState(0);
   useEffect(() => {
+    if (!SPLASH.enabled) return;
     if (window.location.search.includes("nosplash") || window.matchMedia("(prefers-reduced-motion: reduce)").matches) { const t = setTimeout(() => setDone(true), 0); return () => clearTimeout(t); }
     const t0 = performance.now(); const DUR = 3000;
     let raf = 0;
@@ -59,13 +60,13 @@ export default function Splash() {
                   </motion.span>
                 </motion.div>
                 {WORDS.map((w, i) => (
-                  <div key={w.t} className="overflow-hidden" style={{ paddingLeft: w.x }}>
+                  <div key={`${w.t}-${i}`} className="overflow-hidden" style={{ paddingLeft: w.x }}>
                     <motion.p initial={{ y: "110%" }} animate={{ y: 0 }} transition={{ delay: 0.3 + i * 0.18, duration: 1.1, ease: [0.16, 1, 0.3, 1] }} className={`font-display font-light leading-[0.9] text-[16vw] md:text-[9vw] ${w.gold ? "text-gold italic" : "text-stone"}`}>
                       {w.t}
                     </motion.p>
                   </div>
                 ))}
-                <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.4, duration: 1 }} className="eyebrow mt-8">Premium residences · Dhaka, Bangladesh</motion.p>
+                <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.4, duration: 1 }} className="eyebrow mt-8">{SPLASH.eyebrow}</motion.p>
               </div>
 
               <motion.svg viewBox="0 0 240 560" className="hidden md:block h-[70vh] w-auto" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6 }}>
