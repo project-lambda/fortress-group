@@ -15,10 +15,6 @@ type Params = Promise<{ slug: string }>;
 
 export const metadata: Metadata = { title: "Concern page" };
 
-// The slug is runtime data and the admin chrome (foundation) reads the pathname for the active nav item outside a
-// Suspense boundary, so this route cannot have an instant static shell; let it block instead of flagging it in dev.
-export const instant = false;
-
 export default function Page({ params }: { params: Params }) {
   return (
     <Suspense

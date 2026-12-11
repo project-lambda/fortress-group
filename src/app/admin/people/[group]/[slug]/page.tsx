@@ -9,10 +9,6 @@ import { readDoc } from "@/server/content";
 
 export const metadata: Metadata = { title: "Edit person" };
 
-// No instant shell: the admin layout's AdminChrome reads usePathname() outside <Suspense>, which blocks the
-// prerender of every dynamic admin route (CLIENT_HOOK_DYNAMIC). Remove once that read is wrapped in Suspense.
-export const instant = false;
-
 type Params = Promise<{ group: string; slug: string }>;
 
 export default function Page({ params }: { params: Params }) {

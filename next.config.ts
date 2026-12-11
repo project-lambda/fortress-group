@@ -11,6 +11,8 @@ const nextConfig: NextConfig = {
   ...(ghPages
     ? { output: "export" as const, basePath: "/fortress-group", trailingSlash: true, images: { loader: "custom" as const, loaderFile: "./src/lib/imageLoader.ts" } }
     : {}),
+  // ImagePicker sends resized photos as base64 through a server action; the default cap is 1 MB.
+  experimental: { serverActions: { bodySizeLimit: "8mb" } },
   turbopack: {
     rules: {
       "*.css": {

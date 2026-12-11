@@ -14,6 +14,18 @@ export const metadata: Metadata = {
 
 // Root layout of the back office (the public site has its own under src/app/(site)): no site chrome, no smooth
 // scroll, light theme. The session is read only inside <UserMenu>, behind Suspense, so the shell stays static.
+/** Static placeholder for the shell while the pathname-aware chrome streams in (same request, no data fetch). */
+function ChromeSkeleton() {
+  return (
+    <div className="flex min-h-dvh">
+      <aside className="hidden w-56 shrink-0 border-r border-line lg:block" />
+      <div className="flex-1">
+        <div className="h-12 border-b border-line" />
+      </div>
+    </div>
+  );
+}
+
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const config = {
     previewUrl: process.env.NEXT_PUBLIC_PREVIEW_URL ?? "https://fortress-group-nine.vercel.app",
@@ -26,7 +38,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       <body>
         <AdminConfigProvider value={config}>
           <ToastProvider>
-            <AdminChrome
+            <Suspense fallback={<ChromeSkeleton />}>
+              <AdminChrome
               userMenu={
                 <Suspense fallback={<UserMenuSkeleton />}>
                   <UserMenu />
@@ -34,7 +47,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               }
             >
               {children}
-            </AdminChrome>
+              </AdminChrome>
+            </Suspense>
           </ToastProvider>
         </AdminConfigProvider>
       </body>

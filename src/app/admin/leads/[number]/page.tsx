@@ -9,10 +9,6 @@ import { requireUser } from "@/server/auth";
 import { getLead } from "@/server/leads";
 
 export const metadata: Metadata = { title: "Lead" };
-// The admin shell (AdminChrome in the root layout) reads usePathname(); for a dynamic segment that is URL data, so the
-// instant-navigation validation flags this route. Opting out keeps the dev overlay quiet; the page streams as before.
-export const instant = false;
-
 type Params = Promise<{ number: string }>;
 
 export default function Page({ params }: { params: Params }) {
