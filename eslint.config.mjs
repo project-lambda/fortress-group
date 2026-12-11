@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Session worktrees of the Claude desktop app live inside the repo folder.
+    ".claude/**",
   ]),
 ]);
 
