@@ -50,15 +50,5 @@
     "image": "/images/Sohel-Rana-2.jpg",
     "bio": [],
     "order": 5
-  },
-  {
-    "slug": "qa-test-person",
-    "name": "QA Test Person",
-    "role": "Executive (Sales)",
-    "image": null,
-    "bio": [
-      "Temporary entry created by the back office live test. It will be deleted right away."
-    ],
-    "order": 6
   }
 ]
