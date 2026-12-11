@@ -49,6 +49,10 @@ export function getProject(slug: string) {
 export function getPerson(slug: string) {
   return [...directors, ...experts].find((p) => p.slug === slug);
 }
+/** A published news item; site.json never carries unpublished ones. */
+export function getNews(slug: string) {
+  return news.find((n) => n.slug === slug);
+}
 export function shortName(p: Project) {
   return p.name.replace(/^Fortress\s+/i, "");
 }
