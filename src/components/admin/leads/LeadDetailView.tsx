@@ -102,8 +102,8 @@ export default function LeadDetailView({ initial }: { initial: LeadDetail }) {
         }
       />
 
-      <div className="grid gap-5 lg:grid-cols-3">
-        <div className="grid gap-5 lg:col-span-2">
+      <div className="grid gap-5 lg:grid-cols-3 [&>*]:min-w-0">
+        <div className="grid gap-5 lg:col-span-2 [&>*]:min-w-0">
           <Card title="Enquiry" description={lead.title}>
             <dl className="grid gap-x-6 gap-y-3 text-[13px] sm:grid-cols-[120px_1fr]">
               {fields.map(([k, v]) => (
@@ -140,7 +140,7 @@ export default function LeadDetailView({ initial }: { initial: LeadDetail }) {
           </Card>
         </div>
 
-        <div className="grid content-start gap-5">
+        <div className="grid content-start gap-5 [&>*]:min-w-0">
           <Card title="Status" description="Won, lost and spam close the issue on GitHub; the other statuses keep it open.">
             <Field label="Current status" htmlFor="lead-status">
               <Select id="lead-status" value={lead.status} disabled={statusPending} onChange={(e) => setStatus(e.target.value)} options={LEAD_STATUSES.map((s) => ({ value: s, label: statusLabel(s) }))} />

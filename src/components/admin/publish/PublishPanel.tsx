@@ -104,8 +104,8 @@ export default function PublishPanel({ initial }: { initial: PublishState }) {
         </div>
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-3">
-        <div className="grid gap-5 lg:col-span-2">
+      <div className="grid gap-5 lg:grid-cols-3 [&>*]:min-w-0">
+        <div className="grid gap-5 lg:col-span-2 [&>*]:min-w-0">
           <Card
             title={count === 0 ? "Nothing to publish" : `${count}${initial.unpublishedTruncated ? "+" : ""} unpublished change${count === 1 ? "" : "s"}`}
             description={last ? `Commits on ${initial.branch} since the last successful publish.` : `No successful publish found in the last runs; showing the newest commits on ${initial.branch}.`}
@@ -138,7 +138,7 @@ export default function PublishPanel({ initial }: { initial: PublishState }) {
           </Card>
         </div>
 
-        <div className="grid content-start gap-5">
+        <div className="grid content-start gap-5 [&>*]:min-w-0">
           <Card>
             <Button variant="primary" className="h-11 w-full text-sm" icon={running ? <Loader2 size={16} className="animate-spin" /> : <Rocket size={16} />} disabled={running} onClick={() => setConfirm(true)}>
               {running ? "Publishing…" : "Publish to the live site"}

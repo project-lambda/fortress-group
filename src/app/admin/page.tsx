@@ -41,7 +41,7 @@ export default function Page() {
           </>
         }
       />
-      <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+      <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3 [&>*]:min-w-0">
         <Suspense fallback={<Pulse title="Projects" />}>
           <Gate>
             <Suspense fallback={<Pulse title="Projects" />}>

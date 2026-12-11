@@ -29,7 +29,7 @@ async function Users() {
   const me = await requireUser();
   if (me.role !== "owner") {
     return (
-      <div className="grid gap-5 lg:grid-cols-3">
+      <div className="grid gap-5 lg:grid-cols-3 [&>*]:min-w-0">
         <Card className="lg:col-span-2">
           <div className="flex items-start gap-3">
             <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-amber-50 text-amber-700">
@@ -50,7 +50,7 @@ async function Users() {
   // never hand the password hashes to the client
   const safe = r.value.users.map(({ id, email, name, role, createdAt }) => ({ id, email, name, role, createdAt }));
   return (
-    <div className="grid gap-5 lg:grid-cols-3">
+    <div className="grid gap-5 lg:grid-cols-3 [&>*]:min-w-0">
       <div className="lg:col-span-2">
         <UsersManager users={safe} me={me} />
       </div>
@@ -61,7 +61,7 @@ async function Users() {
 
 function Skeleton() {
   return (
-    <div className="grid gap-5 lg:grid-cols-3">
+    <div className="grid gap-5 lg:grid-cols-3 [&>*]:min-w-0">
       <Card className="lg:col-span-2" padded={false}>
         <div className="h-48 animate-pulse bg-paper/60" aria-busy />
       </Card>
