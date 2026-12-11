@@ -1,12 +1,19 @@
 import { NextResponse } from "next/server";
-import { leadToText, validateLead } from "@/lib/lead";
+import { honeypotTripped, leadIssueBody, leadIssueTitle, leadToText, sourceLabel, validateLead, type StoredLead } from "@/lib/lead";
+import { createIssue, ensureLabels } from "@/server/github";
 
-const WINDOW_MS = 60_000;
+// POST /api/lead: the enquiry form on the public site (GitHub Pages) posts here cross-origin; the lead becomes an
+// issue in the private back-office repo (labels "new" and "source:<source>") and, when Resend is configured, an e-mail.
+// Protection: honeypot fields (dropped silently with 200), a 16 KB body limit, 5 submissions per IP per 10 minutes.
+// The inbox must never cost a lead: when GitHub fails the visitor still gets 200 and the lead is logged.
+
+const MAX_BODY_BYTES = 16 * 1024;
+const WINDOW_MS = 10 * 60_000;
 const MAX_PER_WINDOW = 5;
 const hits = new Map<string, number[]>();
 
 // The static GitHub Pages build at emroze.dev posts here cross-origin.
-const ALLOWED_ORIGINS = ["https://emroze.dev", "http://localhost:3000"];
+const ALLOWED_ORIGINS = ["https://emroze.dev", "http://localhost:3000", "http://127.0.0.1:3000"];
 function cors(req: Request) {
   const origin = req.headers.get("origin") ?? "";
   const h: Record<string, string> = { Vary: "Origin" };
@@ -18,24 +25,33 @@ function cors(req: Request) {
   }
   return h;
 }
-export function OPTIONS(req: Request) { return new Response(null, { status: 204, headers: cors(req) }); }
+export function OPTIONS(req: Request) {
+  return new Response(null, { status: 204, headers: cors(req) });
+}
 
-function rateLimited(ip: string) {
+function clientIp(req: Request) {
+  return req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || req.headers.get("x-real-ip") || "local";
+}
+
+/** True when this IP has already sent MAX_PER_WINDOW submissions in the window. Old entries are pruned as we go. */
+function throttled(ip: string): { limited: boolean; retryInMin: number } {
   const now = Date.now();
+  if (hits.size > 5000) for (const [k, arr] of hits) if (arr.every((t) => now - t >= WINDOW_MS)) hits.delete(k);
   const arr = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
+  if (arr.length >= MAX_PER_WINDOW) {
+    hits.set(ip, arr);
+    return { limited: true, retryInMin: Math.max(1, Math.ceil((arr[0] + WINDOW_MS - now) / 60_000)) };
+  }
   arr.push(now);
   hits.set(ip, arr);
-  return arr.length > MAX_PER_WINDOW;
+  return { limited: false, retryInMin: 0 };
 }
 
 async function sendEmail(subject: string, text: string) {
   const key = process.env.RESEND_API_KEY;
   const to = process.env.LEAD_TO_EMAIL;
   const from = process.env.LEAD_FROM_EMAIL ?? "Fortress Website <onboarding@resend.dev>";
-  if (!key || !to) {
-    console.log(`[lead] email not configured (set RESEND_API_KEY and LEAD_TO_EMAIL). Lead:\n${text}`);
-    return { delivered: false as const };
-  }
+  if (!key || !to) return { delivered: false as const };
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
@@ -45,23 +61,66 @@ async function sendEmail(subject: string, text: string) {
   return { delivered: true as const };
 }
 
+async function storeLead(lead: StoredLead): Promise<number | null> {
+  const labels = ["new", sourceLabel(lead.source)];
+  await ensureLabels([{ name: labels[1], color: "c5def5", description: "Where the lead came from" }]).catch(() => {});
+  const issue = await createIssue(leadIssueTitle(lead), leadIssueBody(lead), labels);
+  return issue.number;
+}
+
 export async function POST(req: Request) {
   const headers = cors(req);
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "local";
-  if (rateLimited(ip)) return NextResponse.json({ ok: false, error: "Too many requests, please try again in a minute." }, { status: 429, headers });
+  const json = (data: unknown, status = 200) => NextResponse.json(data, { status, headers });
 
+  const { limited, retryInMin } = throttled(clientIp(req));
+  if (limited) return json({ ok: false, error: `Too many messages from your connection. Please try again in ${retryInMin} minute${retryInMin === 1 ? "" : "s"}, or call us.` }, 429);
+
+  const declared = Number(req.headers.get("content-length") ?? 0);
+  if (declared > MAX_BODY_BYTES) return json({ ok: false, error: "Your message is too long. Please shorten it." }, 413);
+  let raw: string;
+  try {
+    raw = await req.text();
+  } catch {
+    return json({ ok: false, error: "Invalid request" }, 400);
+  }
+  if (raw.length > MAX_BODY_BYTES) return json({ ok: false, error: "Your message is too long. Please shorten it." }, 413);
   let body: unknown;
-  try { body = await req.json(); } catch { return NextResponse.json({ ok: false, error: "Invalid JSON" }, { status: 400, headers }); }
+  try {
+    body = JSON.parse(raw);
+  } catch {
+    return json({ ok: false, error: "Invalid JSON" }, 400);
+  }
+
+  // A filled honeypot gets the same answer as a real lead and goes nowhere.
+  if (honeypotTripped(body)) return json({ ok: true, delivered: false, queued: false });
 
   const v = validateLead(body);
-  if (!v.ok) return NextResponse.json({ ok: false, error: v.error }, { status: 400, headers });
+  if (!v.ok) return json({ ok: false, error: v.error }, 400);
 
+  const lead: StoredLead = {
+    ...v.lead,
+    receivedAt: new Date().toISOString(),
+    pageUrl: req.headers.get("referer")?.slice(0, 500) || undefined,
+    userAgent: req.headers.get("user-agent")?.slice(0, 300) || undefined,
+  };
+
+  let queued = false;
+  let issue: number | null = null;
   try {
-    const subject = v.lead.project ? `Enquiry: ${v.lead.project} — ${v.lead.name}` : `Website enquiry — ${v.lead.name}`;
-    const { delivered } = await sendEmail(subject, leadToText(v.lead));
-    return NextResponse.json({ ok: true, delivered }, { headers });
+    issue = await storeLead(lead);
+    queued = issue !== null;
   } catch (e) {
-    console.error("[lead] send failed", e);
-    return NextResponse.json({ ok: false, error: "Could not send your message. Please call us or use WhatsApp." }, { status: 502, headers });
+    console.error("[lead] could not create the issue", e instanceof Error ? e.message : e);
   }
+
+  let delivered = false;
+  try {
+    const subject = lead.project ? `Enquiry: ${lead.project} — ${lead.name}` : `Website enquiry — ${lead.name}`;
+    delivered = (await sendEmail(subject, leadToText(lead))).delivered;
+  } catch (e) {
+    console.error("[lead] e-mail failed", e instanceof Error ? e.message : e);
+  }
+
+  if (!queued) console.log(`[lead] NOT stored in ${issue === null ? "the inbox" : "GitHub"}; copy of the lead:\n${leadToText(lead)}`);
+  return json({ ok: true, delivered, queued, issue });
 }
