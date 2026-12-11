@@ -2,7 +2,7 @@
 import { redirect } from "next/navigation";
 import { createSession, destroySession, verifyLogin } from "@/server/auth";
 
-export type LoginState = { error: string | null };
+export type LoginState = { error: string | null; email?: string };
 
 /** Only in-app destinations are honoured, so ?next= cannot send a user off-site. */
 function safeNext(value: unknown): string {
@@ -10,8 +10,9 @@ function safeNext(value: unknown): string {
 }
 
 export async function login(_prev: LoginState, formData: FormData): Promise<LoginState> {
-  const result = await verifyLogin(String(formData.get("email") ?? ""), String(formData.get("password") ?? ""));
-  if (!result.ok) return { error: result.error };
+  const email = String(formData.get("email") ?? "");
+  const result = await verifyLogin(email, String(formData.get("password") ?? ""));
+  if (!result.ok) return { error: result.error, email };
   await createSession(result.user);
   redirect(safeNext(formData.get("next")));
 }

@@ -15,7 +15,7 @@ export default function LoginForm({ next, reason }: { next: string; reason?: str
         </p>
       )}
       <Field label="E-mail" htmlFor="email" required>
-        <Input id="email" name="email" type="email" autoComplete="username" required autoFocus placeholder="you@fortressgroup.com.bd" />
+        <Input id="email" name="email" type="email" autoComplete="username" required autoFocus placeholder="you@fortressgroup.com.bd" defaultValue={state.email ?? ""} />
       </Field>
       <Field label="Password" htmlFor="password" required>
         <Input id="password" name="password" type="password" autoComplete="current-password" required />
